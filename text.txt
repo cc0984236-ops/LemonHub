@@ -1,0 +1,88 @@
+local Key = "RkenOanGs"
+
+--// UI
+local p = game.Players.LocalPlayer
+local g = Instance.new("ScreenGui", p:WaitForChild("PlayerGui"))
+g.ResetOnSpawn = false
+
+local f = Instance.new("Frame", g)
+f.Size = UDim2.new(0, 300, 0, 180)
+f.Position = UDim2.new(.5, -150, .5, -90)
+f.BackgroundColor3 = Color3.fromRGB(20,20,20)
+f.BorderSizePixel = 0
+f.Active = true
+f.Draggable = true
+
+local uic = Instance.new("UICorner", f)
+uic.CornerRadius = UDim.new(0, 10)
+
+local title = Instance.new("TextLabel", f)
+title.Size = UDim2.new(1,0,0,30)
+title.BackgroundTransparency = 1
+title.Text = "KEY SYSTEM | Rken"
+title.TextColor3 = Color3.fromRGB(255,255,255)
+title.Font = Enum.Font.GothamBold
+title.TextSize = 18
+
+local box = Instance.new("TextBox", f)
+box.Size = UDim2.new(1,-40,0,35)
+box.Position = UDim2.new(0,20,0,45)
+box.PlaceholderText = "Enter Key..."
+box.Text = ""
+box.BackgroundColor3 = Color3.fromRGB(30,30,30)
+box.TextColor3 = Color3.new(1,1,1)
+box.Font = Enum.Font.Gotham
+box.TextSize = 16
+Instance.new("UICorner", box).CornerRadius = UDim.new(0,6)
+
+local submit = Instance.new("TextButton", f)
+submit.Size = UDim2.new(1,-40,0,35)
+submit.Position = UDim2.new(0,20,0,90)
+submit.Text = "Unlock"
+submit.BackgroundColor3 = Color3.fromRGB(40,120,255)
+submit.TextColor3 = Color3.new(1,1,1)
+submit.Font = Enum.Font.GothamBold
+submit.TextSize = 16
+Instance.new("UICorner", submit).CornerRadius = UDim.new(0,6)
+
+local getkey = Instance.new("TextButton", f)
+getkey.Size = UDim2.new(.45,-25,0,30)
+getkey.Position = UDim2.new(0,20,0,140)
+getkey.Text = "Get Key"
+getkey.BackgroundColor3 = Color3.fromRGB(40,40,40)
+getkey.TextColor3 = Color3.new(1,1,1)
+getkey.Font = Enum.Font.Gotham
+getkey.TextSize = 14
+Instance.new("UICorner", getkey).CornerRadius = UDim.new(0,6)
+
+local disc = Instance.new("TextButton", f)
+disc.Size = UDim2.new(.45,-25,0,30)
+disc.Position = UDim2.new(.55,5,0,140)
+disc.Text = "Join Discord"
+disc.BackgroundColor3 = Color3.fromRGB(40,40,40)
+disc.TextColor3 = Color3.new(1,1,1)
+disc.Font = Enum.Font.Gotham
+disc.TextSize = 14
+Instance.new("UICorner", disc).CornerRadius = UDim.new(0,6)
+
+--// COPY LINK
+getkey.MouseButton1Click:Connect(function()
+    setclipboard("https://link4m.com/5dE08OFB")
+end)
+
+disc.MouseButton1Click:Connect(function()
+    setclipboard("https://discord.gg/YqcWXKqwR")
+end)
+
+--// CHECK KEY
+submit.MouseButton1Click:Connect(function()
+    if box.Text == Key then
+        f:TweenSize(UDim2.new(0,0,0,0), Enum.EasingDirection.Out, Enum.EasingStyle.Quad, 0.3)
+        wait(.3)
+        g:Destroy()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/trieu1082/Lemon-hub/refs/heads/main/Lemon-hub-cute.lua"))()
+    else
+        box.Text = ""
+        box.PlaceholderText = "Key Incorrect!"
+    end
+end)
